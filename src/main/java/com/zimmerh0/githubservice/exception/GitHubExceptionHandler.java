@@ -24,4 +24,10 @@ public class GitHubExceptionHandler {
         log.warn("GitHub request failed with status {}", exception.status());
         return new ErrorMessageDto("Unable to retrieve repository from GitHub");
     }
+
+    @ExceptionHandler(LocalRepositoryNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorMessageDto handleLocalNotFound(LocalRepositoryNotFoundException exception){
+        return new ErrorMessageDto(exception.getMessage());
+    }
 }
