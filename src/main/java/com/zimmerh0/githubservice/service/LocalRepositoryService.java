@@ -4,6 +4,7 @@ import com.zimmerh0.githubservice.dto.GitHubRepositoryResponse;
 import com.zimmerh0.githubservice.dto.RepositoryDetailsDto;
 import com.zimmerh0.githubservice.dto.SaveRepositoryResult;
 import com.zimmerh0.githubservice.exception.LocalRepositoryNotFoundException;
+import com.zimmerh0.githubservice.mapper.RepositoryMapper;
 import com.zimmerh0.githubservice.model.RepositoryDetails;
 import com.zimmerh0.githubservice.repository.RepositoryDetailsRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import java.util.Locale;
 public class LocalRepositoryService {
 
     private final RepositoryDetailsRepository repositoryDetailsRepository;
+    private final RepositoryMapper repositoryMapper;
 
     @Transactional
     public SaveRepositoryResult saveRepository(GitHubRepositoryResponse response) {
@@ -26,7 +28,7 @@ public class LocalRepositoryService {
         boolean created = repository.getId() == null;
         repository.update(response);
         RepositoryDetails saved = repositoryDetailsRepository.save(repository);
-        return new SaveRepositoryResult(toDto(saved), created);
+        return new SaveRepositoryResult(repositoryMapper.toDto(saved), created);
     }
 
     @Transactional(readOnly = true)
@@ -35,11 +37,6 @@ public class LocalRepositoryService {
         String key = fullName.toLowerCase(Locale.ROOT);
         RepositoryDetails repository = repositoryDetailsRepository.findByRepositoryKey(key)
                 .orElseThrow(() -> new LocalRepositoryNotFoundException(fullName));
-        return toDto(repository);
-    }
-
-    private RepositoryDetailsDto toDto(RepositoryDetails repository) {
-        return new RepositoryDetailsDto(repository.getFullName(), repository.getDescription(),
-                repository.getCloneUrl(), repository.getStars(), repository.getCreatedAt());
+        return repositoryMapper.toDto(repository);
     }
 }
