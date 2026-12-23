@@ -25,6 +25,12 @@ public class GitHubExceptionHandler {
         return new ErrorMessageDto("Unable to retrieve repository from GitHub");
     }
 
+    @ExceptionHandler(GitHubUnavailableException.class)
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    public ErrorMessageDto handleUnavailable(GitHubUnavailableException exception) {
+        return new ErrorMessageDto(exception.getMessage());
+    }
+
     @ExceptionHandler(LocalRepositoryNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorMessageDto handleLocalNotFound(LocalRepositoryNotFoundException exception){

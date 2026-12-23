@@ -1,0 +1,4 @@
+*
+!target/
+target/*
+!target/github-service-0.0.1-SNAPSHOT.jar
