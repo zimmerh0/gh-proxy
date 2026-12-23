@@ -87,8 +87,8 @@ class RepositoryControllerIntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {403, 429, 500, 503})
-    void getRepository_GitHubError_ReturnsBadGatewayWithoutUpstreamDetails(int upstreamStatus) throws Exception {
+    @ValueSource(ints = {403, 429, 500, 501})
+    void getRepository_NonRetryableError_ReturnsBadGatewayWithoutUpstreamDetails(int upstreamStatus) throws Exception {
         //given
         when(gitHubClient.getRepository("octocat", "Hello-World")).thenThrow(gitHubError(upstreamStatus));
 
